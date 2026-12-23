@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script>try{if(localStorage.getItem('tema')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CarWorld – Enciclopédia Automotiva</title>
+  <meta name="description" content="Enciclopédia automotiva com 46 marcas, todos os modelos, especificações e fotos."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="assets/css/style.css"/>
+</head>
+<body>
+
+<header id="hdr">
+  <div style="display:flex;align-items:center;gap:10px">
+    <button id="back-btn" class="btn">← Voltar</button>
+    <div id="logo" onclick="App.goBrands()" style="cursor:pointer">
+      <span style="font-size:20px">🏎</span>
+      <div>
+        <div id="logo-title">CAR<span>WORLD</span></div>
+        <div id="logo-sub">Enciclopédia Automotiva</div>
+      </div>
+    </div>
+  </div>
+  <div id="breadcrumb"></div>
+  <div id="header-right">
+    <input id="search-input" type="text" placeholder="Buscar marca..." autocomplete="off"/>
+    <button class="btn" title="Alternar tema claro/escuro" onclick="var r=document.documentElement,d=r.dataset.theme==='dark'?'light':'dark';r.dataset.theme=d;try{localStorage.setItem('tema',d)}catch(e){}">🌓 Tema</button>
+    <button id="compare-btn" class="btn">⚡ Comparar</button>
+    <button id="compare-go-btn" class="btn btn-red" style="display:none">Ver (0) →</button>
+  </div>
+</header>
+
+<div id="compare-bar">
+  <div id="compare-slots"></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span id="compare-bar-hint"></span>
+    <button id="compare-now-btn" class="btn btn-red" style="display:none">⚡ Comparar agora!</button>
+  </div>
+</div>
+
+<main id="main">
+
+  <div id="view-brands" class="view">
+    <div class="section-hero">
+      <h1>Todas as <span>Marcas</span></h1>
+      <p>46 marcas históricas • Incluindo 6 marcas chinesas de elétricos • Clique para explorar os modelos</p>
+    </div>
+    <div id="brand-grid"></div>
+  </div>
+
+  <div id="view-models" class="view">
+    <div class="brand-hero">
+      <div class="brand-hero-logo" id="brand-hero-logo"></div>
+      <div>
+        <div class="brand-hero-name" id="brand-hero-name"></div>
+        <div class="brand-hero-sub" id="brand-hero-sub"></div>
+      </div>
+    </div>
+    <div id="model-loading" class="spinner-wrap" style="display:none">
+      <div class="spinner" id="model-spinner"></div>
+      <div class="spinner-text">Carregando...</div>
+    </div>
+    <div id="model-grid"></div>
+  </div>
+
+  <div id="view-compare" class="view">
+    <div class="compare-header">
+      <h2>Comparação <span>de Carros</span></h2>
+      <button id="compare-clear-btn" class="btn">✕ Limpar</button>
+    </div>
+    <div id="compare-content"></div>
+  </div>
+
+</main>
+
+<div id="modal-overlay">
+  <div id="car-modal">
+    <button id="modal-close">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<footer id="footer">
+  🏎 CarWorld &nbsp;•&nbsp; 46 marcas &nbsp;•&nbsp; Powered by Claude AI &nbsp;•&nbsp;
+  <span style="color:#E63946">Made with ❤️</span>
+</footer>
+
+<!-- Scripts na ordem correta, sem defer para garantir carregamento síncrono -->
+<script src="data/cars.js"></script>
+<script src="assets/js/logos.js"></script>
+<script src="data/specs.js"></script>
+<script src="assets/js/media.js"></script>
+<script src="assets/js/info.js"></script>
+<script src="views/view.js"></script>
+<script src="controllers/app.js"></script>
+<script src="assets/js/ui.js"></script>
+<script>
+  // Boot após todo o DOM e scripts carregados
+  window.addEventListener('load', function() {
+    App.init();
+  });
+</script>
+
+</body>
+</html>
